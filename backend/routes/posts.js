@@ -14,4 +14,15 @@ router.get('/', async (req, res) => {
     }
 });
 
+// DELETE all posts from the database
+router.delete('/', async (req, res) => {
+    try {
+        await pool.query('DELETE FROM posts');
+        res.json({ message: 'All posts deleted successfully'});
+    } catch (error) {
+        console.error(error.message);
+        res.status(500).json({ error: 'Server error' });
+    }
+});
+
 module.exports = router;

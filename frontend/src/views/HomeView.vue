@@ -19,7 +19,7 @@
 
       <div class="buttons">
         <button class="btn" @click="goToAddPost">Add Post</button>
-        <button class="btn">Delete all</button>
+        <button class="btn" @click="deleteAllPosts">Delete all</button>
       </div>
     </div>
 
@@ -72,6 +72,22 @@ export default {
           this.$router.push('/login')
         })
         .catch(error => console.log(error.message))
+    },
+
+    deleteAllPosts() {
+      if (confirm('Are you sure you want to delete all posts?')) {
+      fetch(`${API_URL}/posts`, {
+        method: 'DELETE',
+        credentials: 'include'
+      })
+        .then(response => {
+          if (!response.ok) {
+            throw new Error('Failed to delete posts')
+          }
+          this.fetchPosts()
+        })
+        .catch(error => console.log(error.message))
+      }
     }
   },
 
