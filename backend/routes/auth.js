@@ -52,8 +52,6 @@ router.post('/signup', async (req, res) => {
   }
 });
 
-module.exports = router;
-
 // POST /auth/login (log in an existing user)
 router.post('/login', async (req, res) => {
   try {
@@ -97,3 +95,13 @@ router.post('/login', async (req, res) => {
     res.status(500).json({ error: 'Server error' });
   }
 });
+
+// GET /auth/logout
+router.get('/logout', (req, res) => {
+  res
+    .status(202)
+    .clearCookie('jwt')
+    .json({message: 'Logged out successfully' });
+});
+
+module.exports = router;

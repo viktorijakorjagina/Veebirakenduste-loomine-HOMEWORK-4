@@ -3,7 +3,7 @@
     <aside class="sidebar"></aside>
 
     <div class="feed">
-      <button class="btn logout-btn">Logout</button>
+      <button class="btn logout-btn" @click="logout">Logout</button>
 
       <div class="posts">
         <router-link
@@ -59,6 +59,19 @@ export default {
         month: 'short', 
         day: 'numeric'
       })
+    },
+
+    logout() {
+      fetch(`${API_URL}/auth/logout`, {
+        credentials: 'include',
+      })
+        .then(response => {
+          if (!response.ok) {
+            throw new Error('Logout failed')
+          }
+          this.$router.push('/login')
+        })
+        .catch(error => console.log(error.message))
     }
   },
 
