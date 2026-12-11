@@ -42,7 +42,8 @@ body {
 
 main {
   flex: 1;
-  padding: 20px;
+  display: flex;
+  flex-direction: column;
 }
 
 /* Shared styles that every page can use */

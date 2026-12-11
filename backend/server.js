@@ -10,7 +10,10 @@ const postsRoutes = require('./routes/posts');
 const app = express();
 
 // Allow the browser (Vue app) to send requests to this server
-app.use(cors());
+app.use(cors({
+  origin: 'http://localhost:5173',
+  credentials: true
+}));
 
 // Allow the server to read JSON from the requests
 app.use(express.json());
