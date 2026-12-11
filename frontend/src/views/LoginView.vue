@@ -18,23 +18,54 @@
           Signup
         </button>
       </div>
+
+      <p v-if="errorMessage" class="error">{{ errorMessage }}</p>
     </form>
 
   </div>
 </template>
 
 <script>
+import { API_URL} from '../config.js'
+
 export default {
   data() {
     return {
       email: '',
-      password: ''
+      password: '',
+      errorMessage: ''
     }
   },
   
   methods: {
     login() {
-      alert('Login button clicked!')
+      this.errorMessage = ''
+
+      const data = {
+        email: this.email,
+        password: this.password
+      }
+
+      fetch(`${API_URL}/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify(data)
+      })
+        .then(response => {
+          if (!response.ok) {
+            return response.json().then(data => {
+              throw new Error(data.error || 'Login failed')
+            })
+          }
+          return response.json()
+        })
+        .then(() => {
+          this.$router.push('/')
+        })
+        .catch(error => {
+          this.errorMessage = error.message
+        })
     },
 
     goToSignup() {

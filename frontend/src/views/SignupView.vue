@@ -2,7 +2,6 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { API_URL } from '../config'
-import { saveToken } from '../auth'
 
 const router = useRouter()
 
@@ -21,6 +20,7 @@ async function signup() {
     const response = await fetch(`${API_URL}/auth/signup`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
       body: JSON.stringify({ email: email.value, password: password.value })
     })
     const data = await response.json()
@@ -31,8 +31,7 @@ async function signup() {
       return
     }
 
-    // If everything is fine, save the JWT token and go to the home page
-    saveToken(data.token)
+    // If signup is successful, the browser stores the JWT cookie and redirects to the home page
     router.push('/')
   } catch (error) {
     errorMessage.value = 'Cannot connect to the server'

@@ -42,6 +42,7 @@ body {
 
 main {
   flex: 1;
+  padding: 20px;
   display: flex;
   flex-direction: column;
 }

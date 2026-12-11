@@ -6,6 +6,7 @@ const cors = require('cors');
 const { initDb } = require('./db');
 const authRoutes = require('./routes/auth');
 const postsRoutes = require('./routes/posts');
+const cookieParser = require('cookie-parser');
 
 const app = express();
 
@@ -17,6 +18,7 @@ app.use(cors({
 
 // Allow the server to read JSON from the requests
 app.use(express.json());
+app.use(cookieParser());
 
 // A simple route to check that the server works
 app.get('/', (req, res) => {

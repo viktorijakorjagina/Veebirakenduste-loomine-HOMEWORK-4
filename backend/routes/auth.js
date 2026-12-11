@@ -38,7 +38,14 @@ router.post('/signup', async (req, res) => {
       { expiresIn: '1h' }
     );
 
-    res.status(201).json({ token, user });
+    res
+      .status(201)
+      .cookie('jwt', token, {
+        maxAge: 60 * 60 * 1000,
+        httpOnly: true,
+        sameSite: 'lax'
+      })
+      .json({ user });
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: 'Server error' });
@@ -46,3 +53,47 @@ router.post('/signup', async (req, res) => {
 });
 
 module.exports = router;
+
+// POST /auth/login (log in an existing user)
+router.post('/login', async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    // Find the user by email
+    const result = await pool.query('SELECT id, email, password FROM users WHERE email = $1', [email]);
+
+    // Check if the user exists
+    if (result.rows.length === 0) {
+      return res.status(401).json({error: 'User is not registered'});
+    }
+
+    const user = result.rows[0];
+
+    // Check if the password is correct
+    const validPassword = await bcrypt.compare(password, user.password);
+    if (!validPassword) {
+      return res.status(401).json({ error: 'Incorrect password' });
+    }
+
+    // Create a JWT token
+    const token = jwt.sign(
+      { id: user.id, email: user.email },
+      process.env.JWT_SECRET,
+      { expiresIn: '1h' }
+    );
+
+    // Send the JWT as a cookie
+    res
+      .status(200)
+      .cookie('jwt', token, {
+        maxAge: 60 * 60 * 1000,
+        httpOnly: true,
+        sameSite: 'lax'
+      })
+      .json({user: { id: user.id, email: user.email } });
+
+    } catch (error) {
+    console.error(error.message);
+    res.status(500).json({ error: 'Server error' });
+  }
+});

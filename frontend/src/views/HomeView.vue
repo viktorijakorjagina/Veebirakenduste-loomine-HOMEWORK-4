@@ -76,7 +76,6 @@ export default {
   flex: 1;
   gap: 20px;
   width: 100%;
-  padding: 20px;
   margin: 0 auto;
   box-sizing: border-box;
 }
