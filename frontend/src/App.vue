@@ -88,4 +88,10 @@ main {
 .error {
   color: #c0392b;
 }
+
+/* Label styles */
+label {
+  width: 80px;
+  text-align: right;
+}
 </style>
