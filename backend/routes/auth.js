@@ -104,4 +104,27 @@ router.get('/logout', (req, res) => {
     .json({message: 'Logged out successfully' });
 });
 
+// GET /auth/check - check if the user is logged in
+router.get('/check', (req, res) => {
+    // Get the JWT token from the cookie
+    const token = req.cookies.jwt;
+
+    // Check if the token exists
+    if (!token) {
+        return res.status(401).json({ loggedIn: false });
+    }
+
+    try {
+        // Check if the token is valid
+        jwt.verify(token, process.env.JWT_SECRET);
+
+        // The user is logged in
+        res.json({ loggedIn: true });
+
+    } catch (error) {
+        // The token is invalid or expired
+        res.status(401).json({ loggedIn: false });
+    }
+});
+
 module.exports = router;
